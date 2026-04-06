@@ -1,0 +1,75 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                  ON-DEVICE AI DEMO                               ║
+║              Surface Copilot+ PC with NPU                        ║
+╚══════════════════════════════════════════════════════════════════╝
+
+⚠️  PROTOTYPE - This is a demo / proof of concept
+
+────────────────────────────────────────────────────────────────────
+                      QUICK START
+────────────────────────────────────────────────────────────────────
+
+OPTION 1: Double-click START.bat
+   → This will install dependencies and start the app automatically
+
+OPTION 2: Manual steps in PowerShell:
+   1. Open PowerShell in this folder
+   2. Run: .\setup.ps1
+   3. Run: python app.py
+   4. Open: http://localhost:5000
+
+────────────────────────────────────────────────────────────────────
+                      REQUIREMENTS
+────────────────────────────────────────────────────────────────────
+
+✓ Surface Copilot+ PC (with NPU)
+✓ Windows 11
+✓ Python 3.10 or newer (https://python.org)
+✓ Foundry Local runtime:
+     Open PowerShell and run: winget install Microsoft.FoundryLocal
+
+────────────────────────────────────────────────────────────────────
+                      FIRST RUN
+────────────────────────────────────────────────────────────────────
+
+The first run downloads the Phi-4 Mini AI model (~3GB).
+This takes a few minutes. After that, starts are instant.
+
+────────────────────────────────────────────────────────────────────
+                      FEATURES
+────────────────────────────────────────────────────────────────────
+
+• Document Analysis  - Analyze PDFs, DOCX, XLSX on-device
+• Secure Tax Audit   - Hybrid AI with PII protection
+• Knowledge Assistant - Query regulations offline
+• Field Notes        - Voice input + AI processing
+
+────────────────────────────────────────────────────────────────────
+                      KEY BENEFITS
+────────────────────────────────────────────────────────────────────
+
+🔒 Data Sovereignty  - Sensitive data NEVER leaves the device
+✈️ Offline Ready     - Works anywhere, no internet required
+💰 Zero Cost         - No cloud API fees
+⚡ Low Latency       - Instant responses
+
+────────────────────────────────────────────────────────────────────
+                      TROUBLESHOOTING
+────────────────────────────────────────────────────────────────────
+
+"Python not found"
+   → Install Python from https://python.org
+   → Make sure to check "Add to PATH" during install
+
+"Foundry Local not found"  
+   → Run: winget install Microsoft.FoundryLocal
+   → Restart PowerShell after installing
+
+"Model download slow"
+   → First run downloads ~3GB, be patient
+   → Ensure good internet connection
+
+────────────────────────────────────────────────────────────────────
+
+For detailed documentation, see README.md
+For demo script and talking points, see DEMO_SCRIPT.md

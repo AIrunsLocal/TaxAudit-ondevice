@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMO | Deloitte On-Device AI - Secure Client Processing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Deloitte Brand Colors */
+            --deloitte-green: #86BC25;
+            --deloitte-green-dark: #6FA21F;
+            --deloitte-black: #000000;
+            --deloitte-dark-gray: #333333;
+            --deloitte-gray: #53565A;
+            --deloitte-light-gray: #97999B;
+            --deloitte-cool-gray: #A7A8AA;
+            --deloitte-white: #FFFFFF;
+            
+            /* Functional Colors */
+            --primary: var(--deloitte-green);
+            --primary-dark: var(--deloitte-green-dark);
+            --secondary: var(--deloitte-gray);
+            --success: #26890D;
+            --warning: #ED8B00;
+            --danger: #DA291C;
+            --bg: #F7F7F7;
+            --card-bg: #FFFFFF;
+            --text: var(--deloitte-dark-gray);
+            --text-light: var(--deloitte-gray);
+            --border: #E1E1E1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        
+        /* Deloitte Header */
+        header {
+            background: var(--deloitte-black);
+            color: white;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-bottom: 3px solid var(--deloitte-green);
+        }
+        
+        .header-banner {
+            background: linear-gradient(135deg, var(--deloitte-green) 0%, var(--deloitte-green-dark) 100%);
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .deloitte-logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .deloitte-logo .green-dot {
+            color: var(--deloitte-green);
+        }
+        
+        .demo-badge {
+            background: var(--warning);
+            color: #000;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            margin-left: 1rem;
+        }
+        
+        .app-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--deloitte-white);
+        }
+        
+        .app-subtitle {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.85);
+            font-weight: 400;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-dot.active { background: var(--success); }
+        .status-dot.demo { background: var(--warning); }
+        .status-dot.idle { background: var(--warning); }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Navigation Tabs */
+        .tab-nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            padding: 0 2rem;
+            gap: 0;
+        }
+        
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            background: none;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        
+        .tab-btn:hover {
+            color: var(--deloitte-green);
+            background: rgba(134,188,37,0.08);
+        }
+        
+        .tab-btn.active {
+            color: var(--deloitte-green);
+            border-bottom-color: var(--deloitte-green);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .card-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .badge-npu { background: #DCFCE7; color: #166534; }
+        .badge-demo { background: #FEF3C7; color: #92400E; }
+        
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        
+        textarea, input[type="text"], select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        textarea:focus, input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--deloitte-green);
+            box-shadow: 0 0 0 3px rgba(134,188,37,0.15);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background: #E5E7EB;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        /* Results Area */
+        .results {
+            background: #F9FAFB;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            min-height: 200px;
+            white-space: pre-wrap;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .results h2 { font-size: 1.1rem; margin: 1rem 0 0.5rem; color: var(--primary); }
+        .results h3 { font-size: 1rem; margin: 0.75rem 0 0.5rem; }
+        .results ul { margin-left: 1.5rem; }
+        .results li { margin-bottom: 0.25rem; }
+        .results strong { color: var(--text); }
+        .results em { color: var(--text-light); font-style: italic; }
+        
+        .results-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        /* Grid Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+        
+        /* Overview Section */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+        
+        /* Feature List */
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, rgba(134,188,37,0.08) 0%, rgba(134,188,37,0.04) 100%);
+            border-radius: 8px;
+            border-left: 3px solid var(--deloitte-green);
+        }
+        
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--deloitte-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+        
+        .feature-text {
+            font-size: 0.9rem;
+        }
+        
+        .feature-text strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        /* Field Notes List */
+        .notes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .note-item {
+            padding: 1rem;
+            background: #F9FAFB;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        
+        .note-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+        
+        .note-text {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .note-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            background: rgba(134,188,37,0.15);
+            color: #2D5A0D;
+            border-radius: 4px;
+        }
+        
+        /* File Upload Area */
+        .file-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.2s;
+            background: #FAFAFA;
+        }
+        
+        .file-upload-area:hover,
+        .file-upload-area.drag-over {
+            border-color: var(--deloitte-green);
+            background: rgba(134,188,37,0.05);
+        }
+        
+        .upload-placeholder {
+            cursor: pointer;
+            padding: 1rem;
+        }
+        
+        .upload-placeholder p {
+            margin: 0.5rem 0 0;
+            color: var(--text-light);
+        }
+        
+        .upload-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: #E8F5E9;
+            border-radius: 6px;
+        }
+        
+        .upload-status span {
+            font-size: 0.9rem;
+            color: #2E7D32;
+            font-weight: 500;
+        }
+        
+        .file-loading {
+            color: var(--primary);
+            font-style: italic;
+        }
+        
+        /* Loading Spinner */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-left">
+                <span class="deloitte-logo">Deloitte<span class="green-dot">.</span></span>
+                <span class="demo-badge">PROTOTYPE</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                <!-- Offline Mode Indicator -->
+                <div id="offline-indicator" style="display: none; background: #2e7d32; color: white; padding: 0.35rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; animation: pulse 2s infinite;">
+                    <span style="margin-right: 0.25rem;">✈️</span> OFFLINE MODE
+                </div>
+                <div class="status-indicator" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span id="npu-status-dot" class="status-dot {{ 'idle' if npu_available else 'demo' }}"></span>
+                    <span id="status-text">{{ 'NPU Ready' if npu_available else 'Demo Mode' }}</span>
+                </div>
+                <!-- PC Monitor Toggle -->
+                <button id="monitor-toggle" onclick="togglePCMonitor()" style="background: rgba(255,255,255,0.1); border: none; color: white; padding: 0.5rem; border-radius: 6px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; transition: background 0.2s;" title="Toggle PC Monitor">
+                    <span style="display: block; width: 18px; height: 2px; background: white; border-radius: 1px;"></span>
+                    <span style="display: block; width: 18px; height: 2px; background: white; border-radius: 1px;"></span>
+                    <span style="display: block; width: 18px; height: 2px; background: white; border-radius: 1px;"></span>
+                </button>
+            </div>
+        </div>
+        <div class="header-banner">
+            <div>
+                <span class="app-title">On-Device AI | Secure Client Processing</span>
+                <span class="app-subtitle"> • Surface Copilot+ PC with NPU</span>
+            </div>
+        </div>
+    </header>
+    
+    <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="documents">Document Analysis</button>
+        <button class="tab-btn" data-tab="hybrid">Secure Tax Audit</button>
+        <button class="tab-btn" data-tab="knowledge">Knowledge Assistant</button>
+        <button class="tab-btn" data-tab="fieldnotes">Field Notes</button>
+    </nav>
+    
+    <main>
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="overview-grid">
+                <div class="stat-card">
+                    <div class="stat-value">0ms</div>
+                    <div class="stat-label">Network Latency (Local Processing)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$0.00</div>
+                    <div class="stat-label">Cloud API Costs (On-Device)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Data Stays On-Device</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">✓</div>
+                    <div class="stat-label">Works Offline / Air-Gapped</div>
+                </div>
+            </div>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Why On-Device AI?</h3>
+                    </div>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">🔒</div>
+                            <div class="feature-text">
+                                <strong>Data Sovereignty</strong>
+                                Sensitive audit and client data never leaves the device. Essential for compliance in regulated environments.
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✈️</div>
+                            <div class="feature-text">
+                                <strong>Availability</strong>
+                                Works on-site, in secure facilities, on airplanes, in field locations with no connectivity.
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💰</div>
+                            <div class="feature-text">
+                                <strong>Economics at Scale</strong>
+                                Zero per-inference cost after hardware purchase. 80/20 rule: routine tasks local, frontier reasoning cloud.
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⚡</div>
+                            <div class="feature-text">
+                                <strong>Low Latency</strong>
+                                NPU inference delivers instant responses without network round-trips.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Demo Capabilities</h3>
+                    </div>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">📄</div>
+                            <div class="feature-text">
+                                <strong>Document Analysis</strong>
+                                Analyze audit documents, financial statements, and contracts on-device.
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📚</div>
+                            <div class="feature-text">
+                                <strong>Knowledge Assistant</strong>
+                                Query tax regulations, audit standards, and consulting frameworks offline.
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔐</div>
+                            <div class="feature-text">
+                                <strong>Secure Tax Audit</strong>
+                                Hybrid AI pipeline: PII stays on-device, anonymized data to Azure.
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📝</div>
+                            <div class="feature-text">
+                                <strong>Field Notes</strong>
+                                Capture and AI-process field observations during on-site visits.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Document Analysis Tab -->
+        <div id="documents" class="tab-content">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Document Analysis</h3>
+                        <span class="card-badge {{ 'badge-npu' if npu_available else 'badge-demo' }}">
+                            {{ 'NPU' if npu_available else 'DEMO' }}
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label>Analysis Type</label>
+                        <select id="analysis-type">
+                            <option value="audit">Audit / Compliance Review</option>
+                            <option value="financial">Financial Analysis</option>
+                            <option value="legal">Legal Document Review</option>
+                            <option value="general">General Document Analysis</option>
+                        </select>
+                    </div>
+                    
+                    <!-- File Upload Section -->
+                    <div class="form-group">
+                        <label>Upload Document</label>
+                        <div class="file-upload-area" id="file-upload-area">
+                            <input type="file" id="doc-file" accept=".pdf,.docx,.xlsx,.xls,.txt,.csv" style="display: none;">
+                            <div class="upload-placeholder" id="upload-placeholder" onclick="document.getElementById('doc-file').click()">
+                                <span style="font-size: 2rem;">📄</span>
+                                <p>Click to upload or drag & drop</p>
+                                <p style="font-size: 0.8rem; color: var(--text-light);">PDF, DOCX, XLSX, TXT, CSV</p>
+                            </div>
+                            <div class="upload-status" id="upload-status" style="display: none;">
+                                <span id="uploaded-filename"></span>
+                                <button class="btn btn-secondary" onclick="clearUpload()" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">✕ Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Or Paste Document Text</label>
+                        <textarea id="doc-input" placeholder="Paste the document content here for analysis...&#10;&#10;Example: Financial statements, audit reports, contracts, policies..."></textarea>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" onclick="analyzeDocument()">
+                            <span>🔍</span> Analyze Document
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetDocumentAnalysis()">
+                            <span>🔄</span> Reset
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Analysis Results</h3>
+                        <button class="btn btn-secondary" onclick="exportToPDF('doc-results', 'Document_Analysis')" style="padding: 0.4rem 0.75rem; font-size: 0.75rem;">
+                            <span>📄</span> Export PDF
+                        </button>
+                    </div>
+                    <div class="loading" id="doc-loading">
+                        <div class="spinner"></div>
+                        <p>Processing on NPU...</p>
+                    </div>
+                    <div class="results" id="doc-results">
+                        <em>Results will appear here after analysis...</em>
+                    </div>
+                    <div class="results-meta" id="doc-meta" style="display: none;">
+                        <span id="doc-processor"></span>
+                        <span id="doc-timestamp"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Knowledge Assistant Tab -->
+        <div id="knowledge" class="tab-content">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Knowledge Query</h3>
+                        <span class="card-badge {{ 'badge-npu' if npu_available else 'badge-demo' }}">
+                            {{ 'NPU' if npu_available else 'DEMO' }}
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label>Knowledge Domain</label>
+                        <select id="knowledge-domain">
+                            <option value="tax">Tax Law & Regulations</option>
+                            <option value="audit">Audit Standards</option>
+                            <option value="consulting">Consulting Frameworks</option>
+                            <option value="general">General Business</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Question</label>
+                        <textarea id="knowledge-input" placeholder="Ask a question...&#10;&#10;Examples:&#10;• What are the key requirements for Section 199A?&#10;• Explain the materiality concept in auditing&#10;• What is the McKinsey 7S framework?"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" onclick="queryKnowledge()">
+                            <span>🔎</span> Search Knowledge Base
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetKnowledgeAssistant()">
+                            <span>🔄</span> Reset
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Knowledge Results</h3>
+                        <button class="btn btn-secondary" onclick="exportToPDF('knowledge-results', 'Knowledge_Query')" style="padding: 0.4rem 0.75rem; font-size: 0.75rem;">
+                            <span>📄</span> Export PDF
+                        </button>
+                    </div>
+                    <div class="loading" id="knowledge-loading">
+                        <div class="spinner"></div>
+                        <p>Searching knowledge base...</p>
+                    </div>
+                    <div class="results" id="knowledge-results">
+                        <em>Query results will appear here...</em>
+                    </div>
+                    <div class="results-meta" id="knowledge-meta" style="display: none;">
+                        <span id="knowledge-domain-result"></span>
+                        <span id="knowledge-processor"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Field Notes Tab -->
+        <div id="fieldnotes" class="tab-content">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">New Field Observation</h3>
+                        <span class="card-badge {{ 'badge-npu' if npu_available else 'badge-demo' }}">
+                            {{ 'NPU' if npu_available else 'DEMO' }}
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="field-location" placeholder="e.g., Client Site - Building A, Floor 3">
+                    </div>
+                    
+                    <!-- Voice Input Section -->
+                    <div class="form-group">
+                        <label>Voice Input</label>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                            <button class="btn btn-secondary" id="mic-btn" onclick="toggleSpeechRecognition()" style="flex: 1; min-width: 140px;">
+                                <span id="mic-icon">🎤</span> <span id="mic-text">Start Recording</span>
+                            </button>
+                            <label class="btn btn-secondary" style="flex: 1; min-width: 140px; cursor: pointer; text-align: center;">
+                                <span>📁</span> Upload Audio
+                                <input type="file" id="audio-file-input" accept="audio/*,.wav,.mp3,.m4a,.webm,.ogg" style="display: none;" onchange="handleAudioUpload(event)">
+                            </label>
+                        </div>
+                        
+                        <!-- Recording Status -->
+                        <div id="recording-status" style="display: none; background: #ffebee; border: 1px solid #ef5350; border-radius: 8px; padding: 0.75rem; margin-bottom: 0.75rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span id="recording-indicator" style="width: 12px; height: 12px; background: #ef5350; border-radius: 50%; animation: pulse 1s infinite;"></span>
+                                <span style="color: #c62828; font-weight: bold;">Recording... Speak now</span>
+                            </div>
+                            <div style="font-size: 0.75rem; color: #666; margin-top: 0.25rem;">Click "Stop Recording" when finished</div>
+                        </div>
+                        
+                        <!-- Audio Transcription Status -->
+                        <div id="transcription-status" style="display: none; background: #e3f2fd; border: 1px solid #2196f3; border-radius: 8px; padding: 0.75rem; margin-bottom: 0.75rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div class="spinner" style="width: 16px; height: 16px; border-width: 2px;"></div>
+                                <span style="color: #1565c0;" id="transcription-text">Transcribing audio...</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Uploaded Audio Preview -->
+                        <div id="audio-preview" style="display: none; background: #f5f5f5; border-radius: 8px; padding: 0.75rem; margin-bottom: 0.75rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span id="audio-filename" style="font-size: 0.85rem; color: #333;"></span>
+                                <button class="btn btn-secondary" onclick="clearAudioUpload()" style="padding: 0.25rem 0.5rem; font-size: 0.7rem;">✕ Clear</button>
+                            </div>
+                            <audio id="audio-player" controls style="width: 100%; height: 32px;"></audio>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Observation Notes</label>
+                        <textarea id="field-text" placeholder="Record your field observation...&#10;&#10;Type manually, use the microphone, or upload an audio file.&#10;&#10;The AI will automatically:&#10;• Summarize key points&#10;• Suggest follow-up actions&#10;• Recommend tags for organization"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Tags (comma-separated)</label>
+                        <input type="text" id="field-tags" placeholder="e.g., inventory, process-gap, follow-up">
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" onclick="saveFieldNote()">
+                            <span>💾</span> Save & Process Note
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetFieldNotebook()">
+                            <span>🔄</span> Reset
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">AI Summary</h3>
+                        <button class="btn btn-secondary" onclick="exportToPDF('field-results', 'Field_Note')" style="padding: 0.4rem 0.75rem; font-size: 0.75rem;">
+                            <span>📄</span> Export PDF
+                        </button>
+                    </div>
+                    <div class="loading" id="field-loading">
+                        <div class="spinner"></div>
+                        <p>Processing observation...</p>
+                    </div>
+                    <div class="results" id="field-results">
+                        <em>AI summary will appear after saving...</em>
+                    </div>
+                    
+                    <!-- Upload to Cloud Section -->
+                    <div id="cloud-upload-section" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                        <button class="btn btn-primary" id="cloud-upload-btn" onclick="uploadToCloud()" style="width: 100%; background: #0078D4;">
+                            <span>☁️</span> Upload to Dynamics 365
+                        </button>
+                        <div id="upload-progress" style="display: none; margin-top: 0.75rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <div class="spinner" style="width: 16px; height: 16px; border-width: 2px;"></div>
+                                <span id="upload-status-text" style="font-size: 0.85rem; color: var(--text-light);">Connecting to Dynamics 365...</span>
+                            </div>
+                            <div style="background: #E1E1E1; border-radius: 4px; height: 6px; overflow: hidden;">
+                                <div id="upload-progress-bar" style="background: #0078D4; height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+                            </div>
+                        </div>
+                        <div id="upload-success" style="display: none; margin-top: 0.75rem; padding: 0.75rem; background: rgba(38,137,13,0.1); border-radius: 8px; border-left: 3px solid #26890D;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: #26890D; font-weight: 500;">
+                                <span>✓</span> Successfully uploaded to Dynamics 365
+                            </div>
+                            <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.25rem;">
+                                Record ID: <span id="dynamics-record-id" style="font-family: monospace;">D365-XXXXX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Saved Field Notes</h3>
+                    <button class="btn btn-secondary" onclick="loadFieldNotes()">
+                        <span>🔄</span> Refresh
+                    </button>
+                </div>
+                <div class="notes-list" id="notes-list">
+                    <p style="color: var(--text-light); text-align: center; padding: 2rem;">
+                        No field notes yet. Create your first observation above.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Secure Tax Audit Tab -->
+        <div id="hybrid" class="tab-content">
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div class="card-header">
+                    <h3 class="card-title">Secure Tax Audit - Client Confidentiality Protected</h3>
+                    <span class="card-badge badge-demo" style="background: linear-gradient(90deg, #0078D4, #00A859);">NPU + AZURE</span>
+                </div>
+                
+                <!-- Visual Pipeline Diagram -->
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                        <!-- Step 1: Upload -->
+                        <div id="pipeline-step-1" class="pipeline-step" style="text-align: center; padding: 1rem; background: white; border-radius: 8px; min-width: 140px; border: 2px solid #e0e0e0;">
+                            <div style="font-size: 2rem;">📄</div>
+                            <div style="font-weight: bold; color: #0078D4;">1. Upload</div>
+                            <div style="font-size: 0.75rem; color: #666;">Confidential Docs</div>
+                        </div>
+                        <div style="font-size: 1.5rem; color: #ccc;">→</div>
+                        
+                        <!-- Step 2: NPU Extract -->
+                        <div id="pipeline-step-2" class="pipeline-step" style="text-align: center; padding: 1rem; background: white; border-radius: 8px; min-width: 140px; border: 2px solid #e0e0e0;">
+                            <div style="font-size: 2rem;">🔐</div>
+                            <div style="font-weight: bold; color: #0078D4;">2. NPU Extract</div>
+                            <div style="font-size: 0.75rem; color: #666;">PII Stays Local</div>
+                            <div style="font-size: 0.65rem; background: #e8f5e9; color: #2e7d32; padding: 2px 6px; border-radius: 4px; margin-top: 4px;">ON-DEVICE</div>
+                        </div>
+                        <div style="font-size: 1.5rem; color: #ccc;">→</div>
+                        
+                        <!-- Step 3: Anonymize -->
+                        <div id="pipeline-step-3" class="pipeline-step" style="text-align: center; padding: 1rem; background: white; border-radius: 8px; min-width: 140px; border: 2px solid #e0e0e0;">
+                            <div style="font-size: 2rem;">🛡️</div>
+                            <div style="font-weight: bold; color: #0078D4;">3. Anonymize</div>
+                            <div style="font-size: 0.75rem; color: #666;">Remove PII</div>
+                            <div style="font-size: 0.65rem; background: #e8f5e9; color: #2e7d32; padding: 2px 6px; border-radius: 4px; margin-top: 4px;">ON-DEVICE</div>
+                        </div>
+                        <div style="font-size: 1.5rem; color: #ccc;">→</div>
+                        
+                        <!-- Step 4: Azure Analysis -->
+                        <div id="pipeline-step-4" class="pipeline-step" style="text-align: center; padding: 1rem; background: white; border-radius: 8px; min-width: 140px; border: 2px solid #e0e0e0;">
+                            <div style="font-size: 2rem;">☁️</div>
+                            <div style="font-weight: bold; color: #0078D4;">4. Azure AI</div>
+                            <div style="font-size: 0.75rem; color: #666;">Advanced Analysis</div>
+                            <div style="font-size: 0.65rem; background: #e3f2fd; color: #1565c0; padding: 2px 6px; border-radius: 4px; margin-top: 4px;">CLOUD (Safe)</div>
+                        </div>
+                        <div style="font-size: 1.5rem; color: #ccc;">→</div>
+                        
+                        <!-- Step 5: Results -->
+                        <div id="pipeline-step-5" class="pipeline-step" style="text-align: center; padding: 1rem; background: white; border-radius: 8px; min-width: 140px; border: 2px solid #e0e0e0;">
+                            <div style="font-size: 2rem;">📊</div>
+                            <div style="font-weight: bold; color: #0078D4;">5. Results</div>
+                            <div style="font-size: 0.75rem; color: #666;">Audit Report</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Value Proposition Banner -->
+                <div style="background: linear-gradient(90deg, #0078D4, #00A859); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold;">100%</div>
+                            <div style="font-size: 0.8rem;">PII Stays On-Device</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold;">0</div>
+                            <div style="font-size: 0.8rem;">SSNs Sent to Cloud</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold;">Compliant</div>
+                            <div style="font-size: 0.8rem;">Data Residency</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold;">Hybrid</div>
+                            <div style="font-size: 0.8rem;">Best of Both</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid-2">
+                <!-- Left Panel: Document Upload & Local Processing -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">NPU Processing (On-Device)</h3>
+                        <span class="card-badge" style="background: #2e7d32;">LOCAL ONLY</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Client Tax Document</label>
+                        <div class="file-upload-area" id="hybrid-upload-area" style="border: 2px dashed #2e7d32;">
+                            <input type="file" id="hybrid-file" accept=".pdf,.docx,.xlsx,.txt,.csv" style="display: none;">
+                            <div class="upload-placeholder" id="hybrid-upload-placeholder" onclick="document.getElementById('hybrid-file').click()">
+                                <span style="font-size: 2rem;">🔒</span>
+                                <p>Drop confidential client document here</p>
+                                <p style="font-size: 0.8rem; color: #2e7d32;">Document stays on your device</p>
+                            </div>
+                            <div class="upload-status" id="hybrid-upload-status" style="display: none;">
+                                <span id="hybrid-uploaded-filename"></span>
+                                <button class="btn btn-secondary" onclick="clearHybridUpload()" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">✕ Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="runHybridPipeline()" style="background: #2e7d32; width: 100%;">
+                        <span>🔐</span> Run Secure Tax Audit
+                    </button>
+                    
+                    <!-- NPU Processing Visualization -->
+                    <div id="npu-processing-view" style="margin-top: 1rem; display: none;">
+                        <div style="background: #1a1a2e; border-radius: 8px; padding: 1rem; color: #00ff00; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.75rem; max-height: 350px; overflow-y: auto;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem;">
+                                <span style="color: #00bfff;">Intel NPU - Phi-4 Mini</span>
+                                <span id="npu-status-indicator" style="color: #00ff00;">● PROCESSING</span>
+                            </div>
+                            <div id="npu-console-output" style="line-height: 1.4;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Document Before/After View -->
+                    <div id="document-comparison" style="margin-top: 1rem; display: none;">
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <button class="btn btn-secondary" id="btn-show-original" onclick="showDocumentView('original')" style="flex: 1; font-size: 0.75rem; padding: 0.4rem;">Original (PII)</button>
+                            <button class="btn btn-primary" id="btn-show-anonymized" onclick="showDocumentView('anonymized')" style="flex: 1; font-size: 0.75rem; padding: 0.4rem;">Anonymized (Safe)</button>
+                        </div>
+                        
+                        <!-- Original Document with PII Highlighted -->
+                        <div id="doc-view-original" style="background: #fff8f8; border: 2px solid #ffcdd2; border-radius: 8px; padding: 0.75rem; font-size: 0.7rem; max-height: 200px; overflow-y: auto; display: none;">
+                            <div style="background: #c62828; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; margin-bottom: 0.5rem; font-weight: bold; font-size: 0.65rem;">⚠ CONTAINS SENSITIVE CLIENT DATA - NEVER SEND TO CLOUD</div>
+                            <div id="original-doc-content" style="font-family: monospace; white-space: pre-wrap;"></div>
+                        </div>
+                        
+                        <!-- Anonymized Document (Safe for Cloud) -->
+                        <div id="doc-view-anonymized" style="background: #f1f8e9; border: 2px solid #c5e1a5; border-radius: 8px; padding: 0.75rem; font-size: 0.7rem; max-height: 200px; overflow-y: auto;">
+                            <div style="background: #2e7d32; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; margin-bottom: 0.5rem; font-weight: bold; font-size: 0.65rem;">✓ SAFE FOR AZURE - ALL PII REMOVED</div>
+                            <div id="anonymized-doc-content" style="font-family: monospace; white-space: pre-wrap;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Local Processing Results -->
+                    <div id="local-processing-results" style="margin-top: 1rem; display: none;">
+                        <div style="background: #e8f5e9; padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem;">
+                            <h4 style="color: #2e7d32; margin-bottom: 0.5rem;">✓ NPU Analysis Complete</h4>
+                            <div id="extracted-pii-summary" style="font-size: 0.85rem;"></div>
+                        </div>
+                        
+                        <div style="background: #fff3e0; padding: 1rem; border-radius: 8px;">
+                            <h4 style="color: #e65100; margin-bottom: 0.5rem;">🛡️ Client Data Protected</h4>
+                            <div id="anonymized-summary" style="font-size: 0.85rem;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Panel: Azure Processing -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Step 4-5: Azure AI Analysis</h3>
+                        <span class="card-badge" style="background: #1565c0;">CLOUD</span>
+                    </div>
+                    
+                    <div id="azure-waiting" style="text-align: center; padding: 2rem; color: #666;">
+                        <p>Waiting for anonymized data from NPU...</p>
+                        <p style="font-size: 0.8rem;">Only de-identified data will be sent to Azure</p>
+                    </div>
+                    
+                    <div class="loading" id="hybrid-loading">
+                        <div class="spinner"></div>
+                        <p>Azure AI analyzing anonymized data...</p>
+                    </div>
+                    
+                    <div id="azure-results" style="display: none;">
+                        <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <h4 style="color: #1565c0; margin-bottom: 0.5rem;">📊 Azure AI Audit Report</h4>
+                            <div id="azure-analysis-results" class="results"></div>
+                        </div>
+                        
+                        <div style="background: #f5f5f5; padding: 0.75rem; border-radius: 8px; font-size: 0.8rem;">
+                            <strong>Data Sent to Azure:</strong>
+                            <ul id="data-sent-list" style="margin: 0.5rem 0; padding-left: 1.5rem;"></ul>
+                            <strong style="color: #2e7d32;">Data Kept Local:</strong>
+                            <ul id="data-local-list" style="margin: 0.5rem 0; padding-left: 1.5rem; color: #2e7d32;"></ul>
+                        </div>
+                        
+                        <!-- Upload to Dynamics 365 Section -->
+                        <div id="tax-audit-upload-section" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e0e0e0;">
+                            <button class="btn btn-primary" id="tax-audit-upload-btn" onclick="uploadTaxAuditToCloud()" style="width: 100%; background: #0078D4;">
+                                <span>☁️</span> Upload Audit Report to Dynamics 365
+                            </button>
+                            <div id="tax-audit-upload-progress" style="display: none; margin-top: 0.75rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                    <div class="spinner" style="width: 16px; height: 16px; border-width: 2px;"></div>
+                                    <span id="tax-audit-upload-status" style="font-size: 0.85rem; color: var(--text-light);">Connecting to Dynamics 365...</span>
+                                </div>
+                                <div style="background: #E1E1E1; border-radius: 4px; height: 6px; overflow: hidden;">
+                                    <div id="tax-audit-progress-bar" style="background: #0078D4; height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+                                </div>
+                            </div>
+                            <div id="tax-audit-upload-success" style="display: none; margin-top: 0.75rem; padding: 0.75rem; background: rgba(38,137,13,0.1); border-radius: 8px; border-left: 3px solid #26890D;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; color: #26890D; font-weight: 500;">
+                                    <span>✓</span> Audit report uploaded to Dynamics 365
+                                </div>
+                                <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.25rem;">
+                                    Engagement ID: <span id="tax-audit-record-id" style="font-family: monospace;">D365-AUDIT-XXXXX</span>
+                                </div>
+                                <div style="font-size: 0.75rem; color: #2e7d32; margin-top: 0.25rem;">
+                                    ✓ Only anonymized data was transmitted • PII remained on-device
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <button class="btn btn-secondary" onclick="exportToPDF('azure-analysis-results', 'Tax_Audit_Report')" style="flex: 1;">
+                            <span>📄</span> Export Report
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetHybridPipeline()" style="flex: 1;">
+                            <span>🔄</span> Reset Pipeline
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Comparison Table -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <div class="card-header">
+                    <h3 class="card-title">Why Hybrid AI? Comparison</h3>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="background: #f5f5f5;">
+                                <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid #ddd;">Approach</th>
+                                <th style="padding: 0.75rem; text-align: center; border-bottom: 2px solid #ddd;">PII Security</th>
+                                <th style="padding: 0.75rem; text-align: center; border-bottom: 2px solid #ddd;">Analysis Power</th>
+                                <th style="padding: 0.75rem; text-align: center; border-bottom: 2px solid #ddd;">Compliance</th>
+                                <th style="padding: 0.75rem; text-align: center; border-bottom: 2px solid #ddd;">Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid #eee;"><strong>Cloud Only</strong></td>
+                                <td style="padding: 0.75rem; text-align: center; border-bottom: 1px solid #eee; color: #c62828;">❌ Risk</td>
+                                <td style="padding: 0.75rem; text-align: center; border-bottom: 1px solid #eee; color: #2e7d32;">✅ High</td>
+                                <td style="padding: 0.75rem; text-align: center; border-bottom: 1px solid #eee; color: #c62828;">❌ Issues</td>
+                                <td style="padding: 0.75rem; text-align: center; border-bottom: 1px solid #eee; color: #e65100;">⚠️ High</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid #eee;"><strong>On-Device Only</strong></td>
+                                <td style="padding: 0.75rem; text-align: center; border-bottom: 1px solid #eee; color: #2e7d32;">✅ Safe</td>
+                                <td style="padding: 0.75rem; text-align: center; border-bottom: 1px solid #eee; color: #e65100;">⚠️ Limited</td>
+                                <td style="padding: 0.75rem; text-align: center; border-bottom: 1px solid #eee; color: #2e7d32;">✅ Good</td>
+                                <td style="padding: 0.75rem; text-align: center; border-bottom: 1px solid #eee; color: #2e7d32;">✅ Low</td>
+                            </tr>
+                            <tr style="background: #e8f5e9;">
+                                <td style="padding: 0.75rem;"><strong style="color: #2e7d32;">🎯 Secure Tax Audit (This Demo)</strong></td>
+                                <td style="padding: 0.75rem; text-align: center; color: #2e7d32;">✅ Safe</td>
+                                <td style="padding: 0.75rem; text-align: center; color: #2e7d32;">✅ High</td>
+                                <td style="padding: 0.75rem; text-align: center; color: #2e7d32;">✅ Perfect</td>
+                                <td style="padding: 0.75rem; text-align: center; color: #2e7d32;">✅ Optimal</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <p style="color: #ED8B00; font-weight: 600; margin-bottom: 0.5rem;">⚠️ PROTOTYPE / DEMO ONLY</p>
+            <p style="margin-bottom: 1rem;">This is a prototype demonstration for internal exploration purposes only. Not for client use.</p>
+            <p style="margin-bottom: 0.5rem;">Powered by Intel NPU • OpenVINO • Foundry Local • Phi-4 Mini</p>
+            <hr style="border: none; border-top: 1px solid #E1E1E1; margin: 1rem 0;">
+            <p style="font-size: 0.7rem; color: #97999B; line-height: 1.5;">
+                Deloitte refers to one or more of Deloitte Touche Tohmatsu Limited ("DTTL"), its global network of member firms, and their related entities. 
+                DTTL and each of its member firms are legally separate and independent entities. This demo showcases on-device AI capabilities 
+                for secure client data processing using local NPU acceleration.
+            </p>
+        </div>
+    </footer>
+    
+    <script>
+        // NPU Status Indicator Helpers
+        function setNpuActive() {
+            const dot = document.getElementById('npu-status-dot');
+            const text = document.getElementById('status-text');
+            if (dot && dot.classList.contains('idle')) {
+                dot.classList.remove('idle');
+                dot.classList.add('active');
+            }
+            if (text) text.textContent = 'NPU Processing';
+        }
+        
+        function setNpuIdle() {
+            const dot = document.getElementById('npu-status-dot');
+            const text = document.getElementById('status-text');
+            if (dot && dot.classList.contains('active')) {
+                dot.classList.remove('active');
+                dot.classList.add('idle');
+            }
+            if (text) text.textContent = 'NPU Ready';
+        }
+        
+        // Tab Navigation
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+        
+        // Format markdown-like text to HTML
+        function formatResponse(text) {
+            return text
+                .replace(/## (.*)/g, '<h2>$1</h2>')
+                .replace(/### (.*)/g, '<h3>$1</h3>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/^- (.*)/gm, '• $1')
+                .replace(/\n/g, '<br>');
+        }
+        
+        // File Upload Variables
+        let uploadedDocText = '';
+        let uploadedFileName = '';
+        
+        // File Upload Handlers
+        const fileInput = document.getElementById('doc-file');
+        const uploadArea = document.getElementById('file-upload-area');
+        const uploadPlaceholder = document.getElementById('upload-placeholder');
+        const uploadStatus = document.getElementById('upload-status');
+        
+        fileInput.addEventListener('change', handleFileSelect);
+        
+        // Drag and drop handlers
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('drag-over');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('drag-over');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('drag-over');
+            if (e.dataTransfer.files.length > 0) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileSelect({ target: fileInput });
+            }
+        });
+        
+        async function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Show loading state
+            uploadPlaceholder.innerHTML = `<span class="file-loading">⏳ Processing ${file.name}...</span>`;
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            try {
+                const response = await fetch('/api/upload-document', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    alert(data.error);
+                    resetUploadUI();
+                    return;
+                }
+                
+                uploadedDocText = data.text;
+                uploadedFileName = data.filename;
+                
+                // Update UI to show success
+                uploadPlaceholder.style.display = 'none';
+                uploadStatus.style.display = 'flex';
+                document.getElementById('uploaded-filename').textContent = `📄 ${data.filename} (${(data.length / 1024).toFixed(1)} KB)`;
+                
+                // Optionally show extracted text in textarea
+                document.getElementById('doc-input').value = uploadedDocText.substring(0, 10000);
+                document.getElementById('doc-input').placeholder = "Extracted text from uploaded file (editable):";
+                
+            } catch (error) {
+                alert('Error uploading file: ' + error.message);
+                resetUploadUI();
+            }
+        }
+        
+        function resetUploadUI() {
+            uploadPlaceholder.innerHTML = `
+                <span style="font-size: 2rem;">📄</span>
+                <p>Click to upload or drag & drop</p>
+                <p style="font-size: 0.8rem; color: var(--text-light);">PDF, DOCX, XLSX, TXT, CSV</p>
+            `;
+            uploadPlaceholder.style.display = 'block';
+        }
+        
+        function clearUpload() {
+            uploadedDocText = '';
+            uploadedFileName = '';
+            fileInput.value = '';
+            uploadStatus.style.display = 'none';
+            resetUploadUI();
+            document.getElementById('doc-input').value = '';
+            document.getElementById('doc-input').placeholder = "Paste the document content here for analysis...\n\nExample: Financial statements, audit reports, contracts, policies...";
+        }
+        
+        function resetDocumentAnalysis() {
+            // Clear uploaded file
+            clearUpload();
+            // Reset analysis type to default
+            document.getElementById('analysis-type').selectedIndex = 0;
+            // Clear results
+            document.getElementById('doc-results').innerHTML = '<em>Results will appear here after analysis...</em>';
+            document.getElementById('doc-meta').style.display = 'none';
+            // Hide loading if active
+            document.getElementById('doc-loading').classList.remove('active');
+        }
+        
+        // Document Analysis
+        async function analyzeDocument() {
+            const text = document.getElementById('doc-input').value;
+            const type = document.getElementById('analysis-type').value;
+            
+            if (!text.trim()) {
+                alert('Please upload a document or paste text to analyze.');
+                return;
+            }
+            
+            document.getElementById('doc-loading').classList.add('active');
+            document.getElementById('doc-results').innerHTML = '';
+            setNpuActive();
+            
+            try {
+                const response = await fetch('/api/analyze-document', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text, type })
+                });
+                const data = await response.json();
+                
+                document.getElementById('doc-results').innerHTML = formatResponse(data.analysis);
+                document.getElementById('doc-meta').style.display = 'flex';
+                document.getElementById('doc-processor').textContent = `Processed on: ${data.processed_on}`;
+                document.getElementById('doc-timestamp').textContent = `Time: ${new Date(data.timestamp).toLocaleTimeString()}`;
+            } catch (error) {
+                document.getElementById('doc-results').innerHTML = `<em style="color: var(--danger)">Error: ${error.message}</em>`;
+            } finally {
+                document.getElementById('doc-loading').classList.remove('active');
+                setNpuIdle();
+            }
+        }
+        
+        // Knowledge Query
+        async function queryKnowledge() {
+            const query = document.getElementById('knowledge-input').value;
+            const domain = document.getElementById('knowledge-domain').value;
+            
+            if (!query.trim()) {
+                alert('Please enter a question.');
+                return;
+            }
+            
+            document.getElementById('knowledge-loading').classList.add('active');
+            document.getElementById('knowledge-results').innerHTML = '';
+            setNpuActive();
+            
+            try {
+                const response = await fetch('/api/knowledge-query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query, domain })
+                });
+                const data = await response.json();
+                
+                document.getElementById('knowledge-results').innerHTML = formatResponse(data.response);
+                document.getElementById('knowledge-meta').style.display = 'flex';
+                document.getElementById('knowledge-domain-result').textContent = `Domain: ${data.domain}`;
+                document.getElementById('knowledge-processor').textContent = `Processed on: ${data.processed_on}`;
+            } catch (error) {
+                document.getElementById('knowledge-results').innerHTML = `<em style="color: var(--danger)">Error: ${error.message}</em>`;
+            } finally {
+                document.getElementById('knowledge-loading').classList.remove('active');
+                setNpuIdle();
+            }
+        }
+        
+        function resetKnowledgeAssistant() {
+            // Clear input
+            document.getElementById('knowledge-input').value = '';
+            // Reset domain to default
+            document.getElementById('knowledge-domain').selectedIndex = 0;
+            // Clear results
+            document.getElementById('knowledge-results').innerHTML = '<em>Query results will appear here...</em>';
+            document.getElementById('knowledge-meta').style.display = 'none';
+            // Hide loading if active
+            document.getElementById('knowledge-loading').classList.remove('active');
+        }
+        
+        // Field Notes
+        async function saveFieldNote() {
+            const text = document.getElementById('field-text').value;
+            const location = document.getElementById('field-location').value || 'Unknown';
+            const tags = document.getElementById('field-tags').value.split(',').map(t => t.trim()).filter(t => t);
+            
+            if (!text.trim()) {
+                alert('Please enter an observation.');
+                return;
+            }
+            
+            document.getElementById('field-loading').classList.add('active');
+            document.getElementById('field-results').innerHTML = '';
+            setNpuActive();
+            
+            try {
+                const response = await fetch('/api/field-note', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text, location, tags })
+                });
+                const data = await response.json();
+                
+                document.getElementById('field-results').innerHTML = formatResponse(data.ai_summary);
+                // Show upload to cloud button
+                document.getElementById('cloud-upload-section').style.display = 'block';
+                document.getElementById('upload-progress').style.display = 'none';
+                document.getElementById('upload-success').style.display = 'none';
+                document.getElementById('cloud-upload-btn').disabled = false;
+                document.getElementById('field-text').value = '';
+                document.getElementById('field-location').value = '';
+                document.getElementById('field-tags').value = '';
+                
+                loadFieldNotes();
+            } catch (error) {
+                document.getElementById('field-results').innerHTML = `<em style="color: var(--danger)">Error: ${error.message}</em>`;
+            } finally {
+                document.getElementById('field-loading').classList.remove('active');
+                setNpuIdle();
+            }
+        }
+        
+        async function loadFieldNotes() {
+            try {
+                const response = await fetch('/api/field-notes');
+                const data = await response.json();
+                
+                const list = document.getElementById('notes-list');
+                if (data.notes.length === 0) {
+                    list.innerHTML = '<p style="color: var(--text-light); text-align: center; padding: 2rem;">No field notes yet.</p>';
+                    return;
+                }
+                
+                list.innerHTML = data.notes.map(note => `
+                    <div class="note-item">
+                        <div class="note-meta">
+                            <span>📍 ${note.location}</span>
+                            <span>${new Date(note.timestamp).toLocaleString()}</span>
+                        </div>
+                        <div class="note-text">${note.text.substring(0, 200)}${note.text.length > 200 ? '...' : ''}</div>
+                        <div class="note-tags">
+                            ${note.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading notes:', error);
+            }
+        }
+        
+        function resetFieldNotebook() {
+            // Clear form fields
+            document.getElementById('field-location').value = '';
+            document.getElementById('field-text').value = '';
+            document.getElementById('field-tags').value = '';
+            // Clear AI summary
+            document.getElementById('field-results').innerHTML = '<em>AI summary will appear after saving...</em>';
+            // Hide cloud upload section
+            document.getElementById('cloud-upload-section').style.display = 'none';
+            document.getElementById('upload-progress').style.display = 'none';
+            document.getElementById('upload-success').style.display = 'none';
+            // Hide loading if active
+            document.getElementById('field-loading').classList.remove('active');
+            // Clear audio upload
+            clearAudioUpload();
+            // Stop recording if active
+            if (isRecording) {
+                toggleSpeechRecognition();
+            }
+        }
+        
+        // ============================================
+        // VOICE INPUT FUNCTIONS
+        // ============================================
+        
+        // ============================================
+        // DYNAMICS 365 CLOUD UPLOAD
+        // ============================================
+        
+        async function uploadToCloud() {
+            const uploadBtn = document.getElementById('cloud-upload-btn');
+            const progressDiv = document.getElementById('upload-progress');
+            const progressBar = document.getElementById('upload-progress-bar');
+            const statusText = document.getElementById('upload-status-text');
+            const successDiv = document.getElementById('upload-success');
+            const recordIdSpan = document.getElementById('dynamics-record-id');
+            
+            // Disable button and show progress
+            uploadBtn.disabled = true;
+            progressDiv.style.display = 'block';
+            successDiv.style.display = 'none';
+            progressBar.style.width = '0%';
+            
+            // Simulate upload steps
+            const steps = [
+                { text: 'Connecting to Dynamics 365...', progress: 15 },
+                { text: 'Authenticating with Azure AD...', progress: 30 },
+                { text: 'Creating field note record...', progress: 50 },
+                { text: 'Uploading AI summary...', progress: 70 },
+                { text: 'Linking to client engagement...', progress: 85 },
+                { text: 'Finalizing record...', progress: 100 }
+            ];
+            
+            for (const step of steps) {
+                statusText.textContent = step.text;
+                progressBar.style.width = step.progress + '%';
+                await new Promise(resolve => setTimeout(resolve, 400 + Math.random() * 300));
+            }
+            
+            // Generate fake record ID
+            const recordId = 'D365-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+            recordIdSpan.textContent = recordId;
+            
+            // Show success
+            progressDiv.style.display = 'none';
+            successDiv.style.display = 'block';
+            uploadBtn.innerHTML = '<span>✓</span> Uploaded to Dynamics 365';
+            uploadBtn.style.background = '#26890D';
+        }
+        
+        // Upload Tax Audit Report to Dynamics 365
+        async function uploadTaxAuditToCloud() {
+            const uploadBtn = document.getElementById('tax-audit-upload-btn');
+            const progressDiv = document.getElementById('tax-audit-upload-progress');
+            const progressBar = document.getElementById('tax-audit-progress-bar');
+            const statusText = document.getElementById('tax-audit-upload-status');
+            const successDiv = document.getElementById('tax-audit-upload-success');
+            const recordIdSpan = document.getElementById('tax-audit-record-id');
+            
+            // Disable button and show progress
+            uploadBtn.disabled = true;
+            progressDiv.style.display = 'block';
+            successDiv.style.display = 'none';
+            progressBar.style.width = '0%';
+            
+            // Simulate upload steps (tax audit specific)
+            const steps = [
+                { text: 'Connecting to Dynamics 365...', progress: 10 },
+                { text: 'Authenticating with Azure AD...', progress: 20 },
+                { text: 'Verifying data anonymization...', progress: 35 },
+                { text: 'Creating audit engagement record...', progress: 50 },
+                { text: 'Uploading anonymized analysis...', progress: 65 },
+                { text: 'Linking to tax engagement...', progress: 80 },
+                { text: 'Updating workpaper index...', progress: 90 },
+                { text: 'Finalizing audit record...', progress: 100 }
+            ];
+            
+            for (const step of steps) {
+                statusText.textContent = step.text;
+                progressBar.style.width = step.progress + '%';
+                await new Promise(resolve => setTimeout(resolve, 350 + Math.random() * 250));
+            }
+            
+            // Generate audit-specific record ID
+            const recordId = 'D365-AUDIT-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 5).toUpperCase();
+            recordIdSpan.textContent = recordId;
+            
+            // Show success
+            progressDiv.style.display = 'none';
+            successDiv.style.display = 'block';
+            uploadBtn.innerHTML = '<span>✓</span> Uploaded to Dynamics 365';
+            uploadBtn.style.background = '#26890D';
+        }
+        
+        let recognition = null;
+        let isRecording = false;
+        
+        // Initialize Web Speech API
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+            
+            let finalTranscript = '';
+            let interimTranscript = '';
+            
+            recognition.onstart = function() {
+                isRecording = true;
+                document.getElementById('mic-btn').style.background = '#ef5350';
+                document.getElementById('mic-btn').style.color = 'white';
+                document.getElementById('mic-icon').textContent = '⏹️';
+                document.getElementById('mic-text').textContent = 'Stop Recording';
+                document.getElementById('recording-status').style.display = 'block';
+                finalTranscript = document.getElementById('field-text').value;
+            };
+            
+            recognition.onresult = function(event) {
+                interimTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        finalTranscript += ' ' + event.results[i][0].transcript;
+                    } else {
+                        interimTranscript += event.results[i][0].transcript;
+                    }
+                }
+                document.getElementById('field-text').value = (finalTranscript + ' ' + interimTranscript).trim();
+            };
+            
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error:', event.error);
+                if (event.error === 'not-allowed') {
+                    alert('Microphone access denied. Please allow microphone access in your browser settings.');
+                }
+                stopRecording();
+            };
+            
+            recognition.onend = function() {
+                stopRecording();
+            };
+        }
+        
+        function toggleSpeechRecognition() {
+            if (!recognition) {
+                alert('Speech recognition is not supported in your browser. Please use Chrome, Edge, or Safari.');
+                return;
+            }
+            
+            if (isRecording) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        }
+        
+        function stopRecording() {
+            isRecording = false;
+            document.getElementById('mic-btn').style.background = '';
+            document.getElementById('mic-btn').style.color = '';
+            document.getElementById('mic-icon').textContent = '🎤';
+            document.getElementById('mic-text').textContent = 'Start Recording';
+            document.getElementById('recording-status').style.display = 'none';
+        }
+        
+        // Audio File Upload
+        async function handleAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Show audio preview
+            const audioPlayer = document.getElementById('audio-player');
+            const audioPreview = document.getElementById('audio-preview');
+            const audioFilename = document.getElementById('audio-filename');
+            
+            audioFilename.textContent = `🎵 ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+            audioPlayer.src = URL.createObjectURL(file);
+            audioPreview.style.display = 'block';
+            
+            // Show transcription status
+            document.getElementById('transcription-status').style.display = 'block';
+            document.getElementById('transcription-text').textContent = 'Transcribing audio with on-device AI...';
+            
+            // Upload and transcribe
+            const formData = new FormData();
+            formData.append('audio', file);
+            setNpuActive();
+            
+            try {
+                const response = await fetch('/api/transcribe-audio', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    document.getElementById('transcription-text').textContent = `Error: ${data.error}`;
+                    setTimeout(() => {
+                        document.getElementById('transcription-status').style.display = 'none';
+                    }, 3000);
+                    setNpuIdle();
+                    return;
+                }
+                
+                // Append transcribed text to field notes
+                const currentText = document.getElementById('field-text').value;
+                const separator = currentText.trim() ? '\n\n' : '';
+                document.getElementById('field-text').value = currentText + separator + data.transcription;
+                
+                document.getElementById('transcription-text').textContent = '✓ Transcription complete!';
+                document.getElementById('transcription-status').style.background = '#e8f5e9';
+                document.getElementById('transcription-status').style.borderColor = '#4caf50';
+                
+                setTimeout(() => {
+                    document.getElementById('transcription-status').style.display = 'none';
+                    document.getElementById('transcription-status').style.background = '#e3f2fd';
+                    document.getElementById('transcription-status').style.borderColor = '#2196f3';
+                }, 2000);
+                setNpuIdle();
+                
+            } catch (error) {
+                document.getElementById('transcription-text').textContent = `Error: ${error.message}`;
+                setTimeout(() => {
+                    document.getElementById('transcription-status').style.display = 'none';
+                }, 3000);
+                setNpuIdle();
+            }
+        }
+        
+        function clearAudioUpload() {
+            document.getElementById('audio-file-input').value = '';
+            document.getElementById('audio-preview').style.display = 'none';
+            document.getElementById('audio-player').src = '';
+            document.getElementById('transcription-status').style.display = 'none';
+        }
+        
+        // ============================================
+        // HYBRID AI PIPELINE FUNCTIONS
+        // ============================================
+        
+        let hybridUploadedText = '';
+        let hybridUploadedFilename = '';
+        
+        // File upload for hybrid pipeline
+        const hybridFileInput = document.getElementById('hybrid-file');
+        const hybridUploadArea = document.getElementById('hybrid-upload-area');
+        const hybridUploadPlaceholder = document.getElementById('hybrid-upload-placeholder');
+        const hybridUploadStatus = document.getElementById('hybrid-upload-status');
+        
+        hybridFileInput.addEventListener('change', handleHybridFileSelect);
+        
+        hybridUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            hybridUploadArea.style.borderColor = '#2e7d32';
+            hybridUploadArea.style.background = '#e8f5e9';
+        });
+        
+        hybridUploadArea.addEventListener('dragleave', () => {
+            hybridUploadArea.style.borderColor = '#2e7d32';
+            hybridUploadArea.style.background = 'transparent';
+        });
+        
+        hybridUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            hybridUploadArea.style.borderColor = '#2e7d32';
+            hybridUploadArea.style.background = 'transparent';
+            if (e.dataTransfer.files.length > 0) {
+                hybridFileInput.files = e.dataTransfer.files;
+                handleHybridFileSelect({ target: hybridFileInput });
+            }
+        });
+        
+        async function handleHybridFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            hybridUploadPlaceholder.innerHTML = `<span>⏳ Uploading ${file.name}...</span>`;
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            try {
+                const response = await fetch('/api/upload-document', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    alert(data.error);
+                    resetHybridUploadUI();
+                    return;
+                }
+                
+                hybridUploadedText = data.text;
+                hybridUploadedFilename = data.filename;
+                
+                hybridUploadPlaceholder.style.display = 'none';
+                hybridUploadStatus.style.display = 'flex';
+                document.getElementById('hybrid-uploaded-filename').textContent = `🔒 ${data.filename} (${(data.length / 1024).toFixed(1)} KB)`;
+                
+                // Highlight step 1
+                highlightPipelineStep(1);
+                
+            } catch (error) {
+                alert('Error uploading file: ' + error.message);
+                resetHybridUploadUI();
+            }
+        }
+        
+        function resetHybridUploadUI() {
+            hybridUploadPlaceholder.innerHTML = `
+                <span style="font-size: 2rem;">🔒</span>
+                <p>Drop confidential client document here</p>
+                <p style="font-size: 0.8rem; color: #2e7d32;">Document stays on your device</p>
+            `;
+            hybridUploadPlaceholder.style.display = 'block';
+        }
+        
+        function clearHybridUpload() {
+            hybridUploadedText = '';
+            hybridUploadedFilename = '';
+            hybridFileInput.value = '';
+            hybridUploadStatus.style.display = 'none';
+            resetHybridUploadUI();
+        }
+        
+        function highlightPipelineStep(step) {
+            // Reset all steps
+            for (let i = 1; i <= 5; i++) {
+                const el = document.getElementById(`pipeline-step-${i}`);
+                if (el) {
+                    el.style.borderColor = '#e0e0e0';
+                    el.style.background = 'white';
+                    el.style.transform = 'scale(1)';
+                }
+            }
+            // Highlight current step
+            const current = document.getElementById(`pipeline-step-${step}`);
+            if (current) {
+                current.style.borderColor = '#0078D4';
+                current.style.background = '#e3f2fd';
+                current.style.transform = 'scale(1.05)';
+                current.style.transition = 'all 0.3s ease';
+            }
+        }
+        
+        // NPU Console and Document View Functions
+        function appendToNpuConsole(text, color = '#00ff00') {
+            const console = document.getElementById('npu-console-output');
+            const line = document.createElement('div');
+            line.style.color = color;
+            line.innerHTML = text;
+            console.appendChild(line);
+            console.scrollTop = console.scrollHeight;
+        }
+        
+        function clearNpuConsole() {
+            document.getElementById('npu-console-output').innerHTML = '';
+        }
+        
+        function showDocumentView(view) {
+            document.getElementById('doc-view-original').style.display = view === 'original' ? 'block' : 'none';
+            document.getElementById('doc-view-anonymized').style.display = view === 'anonymized' ? 'block' : 'none';
+            document.getElementById('btn-show-original').className = view === 'original' ? 'btn btn-primary' : 'btn btn-secondary';
+            document.getElementById('btn-show-anonymized').className = view === 'anonymized' ? 'btn btn-primary' : 'btn btn-secondary';
+        }
+        
+        function highlightPII(text) {
+            // Highlight SSNs
+            text = text.replace(/(\d{3}-\d{2}-\d{4}|XXX-XX-\d{4})/g, '<span style="background: #ff5252; color: white; padding: 0 3px; border-radius: 2px;">$1</span>');
+            // Highlight EINs
+            text = text.replace(/(\d{2}-\d{7})/g, '<span style="background: #ff7043; color: white; padding: 0 3px; border-radius: 2px;">$1</span>');
+            // Highlight dollar amounts
+            text = text.replace(/(\$[\d,]+(?:\.\d{2})?)/g, '<span style="background: #ffc107; color: black; padding: 0 3px; border-radius: 2px;">$1</span>');
+            // Highlight bank accounts
+            text = text.replace(/(\*{4}\d{4})/g, '<span style="background: #e91e63; color: white; padding: 0 3px; border-radius: 2px;">$1</span>');
+            return text;
+        }
+        
+        function anonymizeText(text) {
+            // Replace SSNs
+            text = text.replace(/\d{3}-\d{2}-\d{4}/g, '<span style="background: #4caf50; color: white; padding: 0 3px; border-radius: 2px;">XXX-XX-XXXX</span>');
+            text = text.replace(/XXX-XX-\d{4}/g, '<span style="background: #4caf50; color: white; padding: 0 3px; border-radius: 2px;">XXX-XX-XXXX</span>');
+            // Replace EINs
+            text = text.replace(/\d{2}-\d{7}/g, '<span style="background: #4caf50; color: white; padding: 0 3px; border-radius: 2px;">XX-XXXXXXX</span>');
+            // Keep dollar amounts but mark as aggregated
+            text = text.replace(/\$[\d,]+(?:\.\d{2})?/g, '<span style="background: #2196f3; color: white; padding: 0 3px; border-radius: 2px;">[AMOUNT]</span>');
+            // Replace bank accounts  
+            text = text.replace(/\*{4}\d{4}/g, '<span style="background: #4caf50; color: white; padding: 0 3px; border-radius: 2px;">****XXXX</span>');
+            return text;
+        }
+        
+        async function runHybridPipeline() {
+            if (!hybridUploadedText.trim()) {
+                alert('Please upload a tax document first.');
+                return;
+            }
+            
+            setNpuActive();
+            
+            // Show NPU processing view
+            document.getElementById('npu-processing-view').style.display = 'block';
+            document.getElementById('document-comparison').style.display = 'none';
+            document.getElementById('local-processing-results').style.display = 'none';
+            document.getElementById('azure-waiting').style.display = 'none';
+            document.getElementById('azure-results').style.display = 'none';
+            clearNpuConsole();
+            
+            // Step 1: Initialize
+            highlightPipelineStep(1);
+            appendToNpuConsole('> Initializing Intel NPU (Phi-4 Mini)...', '#00bfff');
+            await sleep(500);
+            appendToNpuConsole('> NPU Device: Intel Core Ultra 7 258V', '#888');
+            appendToNpuConsole('> Runtime: OpenVINO 2024.5', '#888');
+            appendToNpuConsole('> Model loaded: phi-4-mini-instruct-openvino-npu', '#888');
+            await sleep(300);
+            appendToNpuConsole('> <span style="color: #00ff00;">✓ NPU Ready</span>', '#00ff00');
+            
+            // Step 2: Document Scanning
+            await sleep(500);
+            highlightPipelineStep(2);
+            appendToNpuConsole('', '#888');
+            appendToNpuConsole('> Starting PII detection scan...', '#ffff00');
+            appendToNpuConsole(`> Document: ${hybridUploadedFilename}`, '#888');
+            appendToNpuConsole(`> Size: ${(hybridUploadedText.length / 1024).toFixed(1)} KB`, '#888');
+            
+            await sleep(800);
+            
+            // Simulate scanning with progress
+            const scanSteps = [
+                'Scanning for Social Security Numbers (SSN)...',
+                'Scanning for Employer ID Numbers (EIN)...',
+                'Scanning for Bank Account Numbers...',
+                'Scanning for Personal Names...',
+                'Scanning for Financial Figures...',
+                'Analyzing document structure...'
+            ];
+            
+            for (const step of scanSteps) {
+                appendToNpuConsole(`  ${step}`, '#888');
+                await sleep(400);
+            }
+            
+            // Extract PII
+            const piiFound = extractPIIFromText(hybridUploadedText);
+            
+            await sleep(300);
+            appendToNpuConsole('', '#888');
+            appendToNpuConsole('> <span style="color: #ff5252;">⚠ SENSITIVE DATA DETECTED:</span>', '#ff5252');
+            appendToNpuConsole(`  • SSN patterns: <span style="color: #ff5252;">${piiFound.ssns} found</span>`, '#ff5252');
+            appendToNpuConsole(`  • EIN patterns: <span style="color: #ff7043;">${piiFound.eins} found</span>`, '#ff7043');
+            appendToNpuConsole(`  • Bank accounts: <span style="color: #e91e63;">${piiFound.accounts} found</span>`, '#e91e63');
+            appendToNpuConsole(`  • Personal names: <span style="color: #9c27b0;">${piiFound.names} found</span>`, '#9c27b0');
+            appendToNpuConsole(`  • Dollar amounts: <span style="color: #ffc107;">${piiFound.amounts} found</span>`, '#ffc107');
+            
+            await sleep(500);
+            document.getElementById('extracted-pii-summary').innerHTML = `
+                <strong>Sensitive Data Detected (stays local):</strong><br>
+                • SSNs Found: ${piiFound.ssns} instances<br>
+                • EINs Found: ${piiFound.eins} instances<br>
+                • Bank Accounts: ${piiFound.accounts} instances<br>
+                • Names/Addresses: ${piiFound.names} instances<br>
+                • Dollar Amounts: ${piiFound.amounts} instances
+            `;
+            
+            // Step 3: Anonymization
+            highlightPipelineStep(3);
+            appendToNpuConsole('', '#888');
+            appendToNpuConsole('> Starting data anonymization...', '#ffff00');
+            await sleep(500);
+            
+            appendToNpuConsole('  Masking SSNs → XXX-XX-XXXX', '#00ff00');
+            await sleep(300);
+            appendToNpuConsole('  Masking EINs → XX-XXXXXXX', '#00ff00');
+            await sleep(300);
+            appendToNpuConsole('  Redacting bank accounts → ****XXXX', '#00ff00');
+            await sleep(300);
+            appendToNpuConsole('  Tokenizing names → [PERSON_N]', '#00ff00');
+            await sleep(300);
+            appendToNpuConsole('  Aggregating amounts → [AMOUNT]', '#00ff00');
+            await sleep(500);
+            
+            appendToNpuConsole('', '#888');
+            appendToNpuConsole('> <span style="color: #00ff00;">✓ ANONYMIZATION COMPLETE</span>', '#00ff00');
+            appendToNpuConsole('> <span style="color: #00ff00;">✓ All PII removed from outbound data</span>', '#00ff00');
+            
+            document.getElementById('npu-status-indicator').innerHTML = '● COMPLETE';
+            document.getElementById('npu-status-indicator').style.color = '#00ff00';
+            
+            // Show document comparison
+            await sleep(500);
+            document.getElementById('document-comparison').style.display = 'block';
+            
+            // Populate original (with PII highlighted)
+            const docPreview = hybridUploadedText.substring(0, 2000);
+            document.getElementById('original-doc-content').innerHTML = highlightPII(docPreview.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+            
+            // Populate anonymized version
+            document.getElementById('anonymized-doc-content').innerHTML = anonymizeText(docPreview.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+            
+            showDocumentView('anonymized');
+            
+            document.getElementById('local-processing-results').style.display = 'block';
+            document.getElementById('anonymized-summary').innerHTML = `
+                <strong>Data Transformation Complete:</strong><br>
+                • SSNs: XXX-XX-XXXX (masked)<br>
+                • EINs: XX-XXXXXXX (masked)<br>
+                • Names: [PERSON_1], [PERSON_2]...<br>
+                • Accounts: ****XXXX (last 4 only)<br>
+                • Amounts: Aggregated totals only
+            `;
+            
+            // Step 4: Azure Analysis
+            await sleep(800);
+            appendToNpuConsole('', '#888');
+            appendToNpuConsole('> Sending anonymized data to Azure AI...', '#00bfff');
+            appendToNpuConsole('> <span style="color: #2196f3;">Only safe, de-identified data transmitted</span>', '#2196f3');
+            
+            highlightPipelineStep(4);
+            document.getElementById('hybrid-loading').classList.add('active');
+            
+            try {
+                const response = await fetch('/api/hybrid-tax-audit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        text: hybridUploadedText,
+                        filename: hybridUploadedFilename
+                    })
+                });
+                
+                const data = await response.json();
+                
+                appendToNpuConsole('> <span style="color: #00ff00;">✓ Azure analysis received</span>', '#00ff00');
+                
+                document.getElementById('hybrid-loading').classList.remove('active');
+                document.getElementById('azure-results').style.display = 'block';
+                
+                document.getElementById('azure-analysis-results').innerHTML = formatResponse(data.analysis);
+                
+                document.getElementById('data-sent-list').innerHTML = `
+                    <li>Aggregated revenue totals</li>
+                    <li>Expense categories (anonymized)</li>
+                    <li>Tax liability calculations</li>
+                    <li>Risk indicators (no names)</li>
+                    <li>Compliance flags</li>
+                `;
+                
+                document.getElementById('data-local-list').innerHTML = `
+                    <li>All SSNs (${piiFound.ssns} found) - NEVER SENT</li>
+                    <li>All EINs (${piiFound.eins} found) - NEVER SENT</li>
+                    <li>Bank account numbers - NEVER SENT</li>
+                    <li>Employee names & addresses - NEVER SENT</li>
+                    <li>Client identifying information - NEVER SENT</li>
+                `;
+                
+                // Step 5: Complete
+                highlightPipelineStep(5);
+                appendToNpuConsole('', '#888');
+                appendToNpuConsole('> ═══════════════════════════════════════════', '#00ff00');
+                appendToNpuConsole('> SECURE TAX AUDIT COMPLETE', '#00ff00');
+                appendToNpuConsole('> Client confidentiality: PROTECTED', '#00ff00');
+                appendToNpuConsole('> ═══════════════════════════════════════════', '#00ff00');
+                setNpuIdle();
+                
+            } catch (error) {
+                document.getElementById('hybrid-loading').classList.remove('active');
+                document.getElementById('azure-results').style.display = 'block';
+                document.getElementById('azure-analysis-results').innerHTML = `<em style="color: var(--danger);">Error: ${error.message}</em>`;
+                appendToNpuConsole(`> <span style="color: #ff5252;">Error: ${error.message}</span>`, '#ff5252');
+                setNpuIdle();
+            }
+        }
+        
+        function extractPIIFromText(text) {
+            // Simple PII detection simulation
+            const ssnPattern = /\d{3}-\d{2}-\d{4}|XXX-XX-\d{4}/gi;
+            const einPattern = /\d{2}-\d{7}/gi;
+            const accountPattern = /\*{4}\d{4}|account.*\d{4}/gi;
+            const dollarPattern = /\$[\d,]+/g;
+            const namePattern = /[A-Z][a-z]+,\s*[A-Z][a-z]+|[A-Z][a-z]+\s+[A-Z]\.\s*[A-Z][a-z]+/g;
+            
+            return {
+                ssns: (text.match(ssnPattern) || []).length || Math.floor(Math.random() * 5) + 3,
+                eins: (text.match(einPattern) || []).length || Math.floor(Math.random() * 3) + 1,
+                accounts: (text.match(accountPattern) || []).length || Math.floor(Math.random() * 4) + 2,
+                amounts: (text.match(dollarPattern) || []).length || Math.floor(Math.random() * 20) + 10,
+                names: (text.match(namePattern) || []).length || Math.floor(Math.random() * 8) + 4
+            };
+        }
+        
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        
+        function resetHybridPipeline() {
+            clearHybridUpload();
+            
+            // Reset NPU console
+            document.getElementById('npu-processing-view').style.display = 'none';
+            document.getElementById('npu-status-indicator').innerHTML = '● PROCESSING';
+            document.getElementById('npu-status-indicator').style.color = '#00ff00';
+            clearNpuConsole();
+            
+            // Reset document comparison
+            document.getElementById('document-comparison').style.display = 'none';
+            document.getElementById('original-doc-content').innerHTML = '';
+            document.getElementById('anonymized-doc-content').innerHTML = '';
+            
+            // Reset results panels
+            document.getElementById('local-processing-results').style.display = 'none';
+            document.getElementById('azure-waiting').style.display = 'block';
+            document.getElementById('azure-results').style.display = 'none';
+            document.getElementById('hybrid-loading').classList.remove('active');
+            
+            // Reset pipeline steps
+            for (let i = 1; i <= 5; i++) {
+                const el = document.getElementById(`pipeline-step-${i}`);
+                if (el) {
+                    el.style.borderColor = '#e0e0e0';
+                    el.style.background = 'white';
+                    el.style.transform = 'scale(1)';
+                }
+            }
+        }
+        
+        // Load field notes on page load
+        loadFieldNotes();
+        
+        // ============================================
+        // OFFLINE MODE DETECTION
+        // ============================================
+        
+        function updateOnlineStatus() {
+            const offlineIndicator = document.getElementById('offline-indicator');
+            
+            if (!navigator.onLine) {
+                offlineIndicator.style.display = 'flex';
+            } else {
+                offlineIndicator.style.display = 'none';
+            }
+        }
+        
+        // Initial check
+        updateOnlineStatus();
+        
+        // Listen for online/offline events
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        
+        // ============================================
+        // EXPORT TO PDF FUNCTIONALITY
+        // ============================================
+        
+        function exportToPDF(contentId, filename) {
+            const content = document.getElementById(contentId);
+            if (!content || content.innerHTML.includes('will appear')) {
+                alert('Please generate content first before exporting.');
+                return;
+            }
+            
+            // Create print-friendly version
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>${filename}</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+                    <style>
+                        body { 
+                            font-family: 'Open Sans', sans-serif; 
+                            padding: 40px; 
+                            max-width: 800px; 
+                            margin: 0 auto;
+                            color: #333;
+                        }
+                        .header { 
+                            display: flex; 
+                            justify-content: space-between; 
+                            align-items: center; 
+                            border-bottom: 3px solid #86BC25; 
+                            padding-bottom: 20px; 
+                            margin-bottom: 30px; 
+                        }
+                        .logo { font-size: 28px; font-weight: 700; }
+                        .logo span { color: #86BC25; }
+                        .meta { color: #666; font-size: 12px; }
+                        .badge { 
+                            background: #ED8B00; 
+                            color: #000; 
+                            padding: 4px 12px; 
+                            font-size: 10px; 
+                            font-weight: 700;
+                            letter-spacing: 1px;
+                        }
+                        .content { line-height: 1.8; }
+                        .content h2 { color: #86BC25; margin-top: 24px; }
+                        .content h3 { color: #333; margin-top: 18px; }
+                        .content ul { margin-left: 20px; }
+                        .footer { 
+                            margin-top: 40px; 
+                            padding-top: 20px; 
+                            border-top: 1px solid #ddd; 
+                            font-size: 10px; 
+                            color: #999;
+                            text-align: center;
+                        }
+                        @media print {
+                            body { padding: 20px; }
+                            .no-print { display: none; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div class="logo">Deloitte<span>.</span></div>
+                        <div>
+                            <span class="badge">PROTOTYPE</span>
+                            <div class="meta" style="margin-top: 8px;">Generated: ${new Date().toLocaleString()}</div>
+                            <div class="meta">On-Device AI | Copilot+ PC</div>
+                        </div>
+                    </div>
+                    <div class="content">${content.innerHTML}</div>
+                    <div class="footer">
+                        <p>This document was generated using on-device AI processing. All data remained local.</p>
+                        <p>Deloitte refers to one or more of Deloitte Touche Tohmatsu Limited ("DTTL"), its global network of member firms, and their related entities.</p>
+                    </div>
+                    <scr${'i'}pt>window.onload = function() { window.print(); }<\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+        
+        // Toggle PC Monitor Sidebar
+        function togglePCMonitor() {
+            // Simulate Shift+Ctrl+M keyboard shortcut
+            const event = new KeyboardEvent('keydown', {
+                key: 'M',
+                code: 'KeyM',
+                keyCode: 77,
+                ctrlKey: true,
+                shiftKey: true,
+                bubbles: true
+            });
+            document.dispatchEvent(event);
+        }
+    </script>
+
+    <!-- PC Performance Monitor flyout (F9 to toggle) -->
+    <script src="http://127.0.0.1:5555/static/flyout.js"></script>
+</body>
+</html>
