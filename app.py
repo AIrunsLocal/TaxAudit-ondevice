@@ -19,12 +19,20 @@ try:
 except ImportError:
     pc_monitor = None
 
-# Document parsing imports
+# Document parsing imports - try PyMuPDF first (x64), fall back to pypdf (Arm64)
+PDF_BACKEND = None
 try:
-    import fitz  # PyMuPDF for PDF
-    PDF_AVAILABLE = True
+    import fitz  # PyMuPDF - fast, x64 native
+    PDF_BACKEND = "pymupdf"
 except ImportError:
-    PDF_AVAILABLE = False
+    pass
+if not PDF_BACKEND:
+    try:
+        from pypdf import PdfReader  # Pure Python - Arm64 compatible
+        PDF_BACKEND = "pypdf"
+    except ImportError:
+        pass
+PDF_AVAILABLE = PDF_BACKEND is not None
 
 try:
     from docx import Document as DocxDocument
@@ -208,16 +216,24 @@ def allowed_file(filename):
 def extract_text_from_pdf(filepath):
     """Extract text from PDF file"""
     if not PDF_AVAILABLE:
-        return "[Error: PDF support not available. Install PyMuPDF: pip install PyMuPDF]"
+        return "[Error: PDF support not available. Install PyMuPDF or pypdf]"
     
     try:
-        doc = fitz.open(filepath)
-        text = ""
-        for page_num, page in enumerate(doc, 1):
-            text += f"\n--- Page {page_num} ---\n"
-            text += page.get_text()
-        doc.close()
-        return text.strip()
+        if PDF_BACKEND == "pymupdf":
+            doc = fitz.open(filepath)
+            text = ""
+            for page_num, page in enumerate(doc, 1):
+                text += f"\n--- Page {page_num} ---\n"
+                text += page.get_text()
+            doc.close()
+            return text.strip()
+        else:
+            reader = PdfReader(filepath)
+            text = ""
+            for page_num, page in enumerate(reader.pages, 1):
+                text += f"\n--- Page {page_num} ---\n"
+                text += (page.extract_text() or "")
+            return text.strip()
     except Exception as e:
         return f"[Error extracting PDF: {e}]"
 

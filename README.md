@@ -10,6 +10,17 @@ A multi-tab Flask application demonstrating on-device AI capabilities using NPU 
 
 ---
 
+## Supported Platforms
+
+| Platform | NPU Runtime | Model |
+|----------|-------------|-------|
+| **x64 (Intel)** | OpenVINO | Phi-4 Mini |
+| **Arm64 (Snapdragon)** | QNN | Phi-3.5 Mini / Phi-4 Mini |
+
+The app auto-detects your architecture and uses the appropriate PDF library (PyMuPDF on x64, pypdf on Arm64). See [SETUP_GUIDE_SNAPDRAGON.md](SETUP_GUIDE_SNAPDRAGON.md) for Arm64-specific setup notes.
+
+---
+
 ## 🚀 How to Run This App
 
 ### Prerequisites
@@ -105,8 +116,8 @@ on-device-ai-demo/
 |-----------|------------|
 | Web Framework | Flask |
 | AI Runtime | Foundry Local |
-| Model | Phi-4 Mini (OpenVINO optimized) |
-| Hardware | Surface NPU (Neural Processing Unit) |
+| Model | Phi-4 Mini / Phi-3.5 Mini |
+| Hardware | Surface NPU (Intel OpenVINO or Qualcomm QNN) |
 | API Format | OpenAI-compatible |
 
 ---
