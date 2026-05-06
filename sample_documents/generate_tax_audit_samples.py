@@ -178,7 +178,7 @@ def create_client_financial_statements():
     
     pdf.add_body("""Client: Acme Manufacturing Corporation
 Period: Fiscal Year Ended December 31, 2025
-Audit Firm: Deloitte & Touche LLP
+Audit Firm: Zava LLP
 Engagement Partner: James R. Thompson, CPA
 Report Date: February 28, 2026""")
     

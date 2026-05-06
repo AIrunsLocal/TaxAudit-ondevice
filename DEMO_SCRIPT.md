@@ -1,7 +1,7 @@
-# Deloitte On-Device AI Demo Script
+# Zava On-Device AI Demo Script
 
 > **Estimated Duration:** 15-20 minutes  
-> **Target Audience:** Deloitte Partners, IT Leadership, Client Engagement Teams
+> **Target Audience:** Zava Partners, IT Leadership, Client Engagement Teams
 
 ---
 
@@ -87,7 +87,7 @@ Point to the header indicators:
 
 6. **Export to PDF:**
    - Click "Export PDF" button
-   - Show the Deloitte-branded output
+   - Show the Zava-branded output
    > "Partners can generate deliverables right from the field."
 
 ---

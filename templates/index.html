@@ -3,33 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DEMO | Deloitte On-Device AI - Secure Client Processing</title>
+    <title>DEMO | Zava On-Device AI - Secure Client Processing</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Deloitte Brand Colors */
-            --deloitte-green: #86BC25;
-            --deloitte-green-dark: #6FA21F;
-            --deloitte-black: #000000;
-            --deloitte-dark-gray: #333333;
-            --deloitte-gray: #53565A;
-            --deloitte-light-gray: #97999B;
-            --deloitte-cool-gray: #A7A8AA;
-            --deloitte-white: #FFFFFF;
+            /* Zava Brand Colors */
+            --zava-green: #86BC25;
+            --zava-green-dark: #6FA21F;
+            --zava-black: #000000;
+            --zava-dark-gray: #333333;
+            --zava-gray: #53565A;
+            --zava-light-gray: #97999B;
+            --zava-cool-gray: #A7A8AA;
+            --zava-white: #FFFFFF;
             
             /* Functional Colors */
-            --primary: var(--deloitte-green);
-            --primary-dark: var(--deloitte-green-dark);
-            --secondary: var(--deloitte-gray);
+            --primary: var(--zava-green);
+            --primary-dark: var(--zava-green-dark);
+            --secondary: var(--zava-gray);
             --success: #26890D;
             --warning: #ED8B00;
             --danger: #DA291C;
             --bg: #F7F7F7;
             --card-bg: #FFFFFF;
-            --text: var(--deloitte-dark-gray);
-            --text-light: var(--deloitte-gray);
+            --text: var(--zava-dark-gray);
+            --text-light: var(--zava-gray);
             --border: #E1E1E1;
         }
         
@@ -46,9 +46,9 @@
             min-height: 100vh;
         }
         
-        /* Deloitte Header */
+        /* Zava Header */
         header {
-            background: var(--deloitte-black);
+            background: var(--zava-black);
             color: white;
             padding: 0;
             display: flex;
@@ -60,11 +60,11 @@
             justify-content: space-between;
             align-items: center;
             padding: 1rem 2rem;
-            border-bottom: 3px solid var(--deloitte-green);
+            border-bottom: 3px solid var(--zava-green);
         }
         
         .header-banner {
-            background: linear-gradient(135deg, var(--deloitte-green) 0%, var(--deloitte-green-dark) 100%);
+            background: linear-gradient(135deg, var(--zava-green) 0%, var(--zava-green-dark) 100%);
             padding: 0.75rem 2rem;
             display: flex;
             justify-content: space-between;
@@ -77,14 +77,12 @@
             gap: 1rem;
         }
         
-        .deloitte-logo {
-            font-size: 1.75rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
+        .zava-logo {
+            display: inline-block;
         }
         
-        .deloitte-logo .green-dot {
-            color: var(--deloitte-green);
+        .zava-logo svg {
+            height: 32px;
         }
         
         .demo-badge {
@@ -101,7 +99,7 @@
         .app-title {
             font-size: 1.1rem;
             font-weight: 600;
-            color: var(--deloitte-white);
+            color: var(--zava-white);
         }
         
         .app-subtitle {
@@ -155,13 +153,13 @@
         }
         
         .tab-btn:hover {
-            color: var(--deloitte-green);
+            color: var(--zava-green);
             background: rgba(134,188,37,0.08);
         }
         
         .tab-btn.active {
-            color: var(--deloitte-green);
-            border-bottom-color: var(--deloitte-green);
+            color: var(--zava-green);
+            border-bottom-color: var(--zava-green);
         }
         
         /* Main Content */
@@ -238,7 +236,7 @@
         
         textarea:focus, input[type="text"]:focus, select:focus {
             outline: none;
-            border-color: var(--deloitte-green);
+            border-color: var(--zava-green);
             box-shadow: 0 0 0 3px rgba(134,188,37,0.15);
         }
         
@@ -365,13 +363,13 @@
             padding: 0.75rem;
             background: linear-gradient(135deg, rgba(134,188,37,0.08) 0%, rgba(134,188,37,0.04) 100%);
             border-radius: 8px;
-            border-left: 3px solid var(--deloitte-green);
+            border-left: 3px solid var(--zava-green);
         }
         
         .feature-icon {
             width: 24px;
             height: 24px;
-            background: var(--deloitte-green);
+            background: var(--zava-green);
             color: white;
             border-radius: 50%;
             display: flex;
@@ -443,7 +441,7 @@
         
         .file-upload-area:hover,
         .file-upload-area.drag-over {
-            border-color: var(--deloitte-green);
+            border-color: var(--zava-green);
             background: rgba(134,188,37,0.05);
         }
         
@@ -520,7 +518,11 @@
     <header>
         <div class="header-top">
             <div class="header-left">
-                <span class="deloitte-logo">Deloitte<span class="green-dot">.</span></span>
+                <span class="zava-logo">
+                    <svg viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">
+                        <text x="0" y="30" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">Zava</text>
+                    </svg>
+                </span>
                 <span class="demo-badge">PROTOTYPE</span>
             </div>
             <div style="display: flex; align-items: center; gap: 1.5rem;">
@@ -1182,8 +1184,7 @@
             <p style="margin-bottom: 0.5rem;">Powered by Intel NPU • OpenVINO • Foundry Local • Phi-4 Mini</p>
             <hr style="border: none; border-top: 1px solid #E1E1E1; margin: 1rem 0;">
             <p style="font-size: 0.7rem; color: #97999B; line-height: 1.5;">
-                Deloitte refers to one or more of Deloitte Touche Tohmatsu Limited ("DTTL"), its global network of member firms, and their related entities. 
-                DTTL and each of its member firms are legally separate and independent entities. This demo showcases on-device AI capabilities 
+                Zava On-Device AI. This demo showcases on-device AI capabilities 
                 for secure client data processing using local NPU acceleration.
             </p>
         </div>
@@ -2225,7 +2226,11 @@
                 </head>
                 <body>
                     <div class="header">
-                        <div class="logo">Deloitte<span>.</span></div>
+                        <div class="logo">
+                            <svg viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">
+                                <text x="0" y="30" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#333333">Zava</text>
+                            </svg>
+                        </div>
                         <div>
                             <span class="badge">PROTOTYPE</span>
                             <div class="meta" style="margin-top: 8px;">Generated: ${new Date().toLocaleString()}</div>
@@ -2235,7 +2240,7 @@
                     <div class="content">${content.innerHTML}</div>
                     <div class="footer">
                         <p>This document was generated using on-device AI processing. All data remained local.</p>
-                        <p>Deloitte refers to one or more of Deloitte Touche Tohmatsu Limited ("DTTL"), its global network of member firms, and their related entities.</p>
+                        <p>Zava On-Device AI. All data processed locally.</p>
                     </div>
                     <scr${'i'}pt>window.onload = function() { window.print(); }<\/script>
                 </body>
